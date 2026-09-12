@@ -13,6 +13,9 @@ bindkey '^[[3;5~' kill-word
 bindkey '^[[1;5C' forward-word
 bindkey '^[[1;5D' backward-word
 
+# Exclude / from word boundries
+export WORDCHARS=${WORDCHARS//\//}
+
 # The following lines were added by compinstall
 zstyle :compinstall filename '/home/asus-arch/.zshrc'
 
