@@ -1,0 +1,47 @@
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 25px;
+}
+
+/* Waybar itself */
+window#waybar {
+    background-color: transparent;
+}
+
+/* Floating dock */
+#group-dock {
+    background-color: rgba(10, 12, 16, 0.96);
+
+    border: 1px solid rgba(23, 147, 209, 0.65);
+    border-radius: 20px;
+
+    padding: 6px 8px;
+}
+
+/* Individual icons */
+#custom-terminal,
+#custom-browser,
+#custom-files,
+#custom-code,
+#custom-music,
+#custom-discord,
+#custom-launcher {
+    color: #1793d1;
+
+    padding: 7px 10px;
+    margin: 0 2px;
+
+    border-radius: 13px;
+}
+
+/* Individual hover */
+#custom-terminal:hover,
+#custom-browser:hover,
+#custom-files:hover,
+#custom-code:hover,
+#custom-music:hover,
+#custom-discord:hover,
+#custom-launcher:hover {
+    color: #38bdf8;
+    background-color: rgba(23, 147, 209, 0.22);
+}
