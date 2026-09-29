@@ -4,13 +4,33 @@ import json
 import subprocess
 import sys
 
+
 def hyprctl_json(command):
-    return json.loads(subprocess.check_output(["hyprctl", "-j", command], text = True))
+    return json.loads(
+        subprocess.check_output(
+            ["hyprctl", "-j", command],
+            text=True
+        )
+    )
 
-def dispatch(*args):
-    subprocess.run(["hyprctl", "dispatch", *args])
 
-direction = sys.argv[1]     # This is right or left
+def move_window(direction):
+    subprocess.run([
+        "hyprctl",
+        "eval",
+        f'hl.dispatch(hl.dsp.window.move({{ direction = "{direction}" }}))'
+    ])
+
+
+def move_to_workspace(direction):
+    subprocess.run([
+        "hyprctl",
+        "eval",
+        f'hl.dispatch(hl.dsp.window.move({{ workspace = "{direction}" }}))'
+    ])
+
+
+direction = sys.argv[1]
 
 clients = hyprctl_json("clients")
 active = hyprctl_json("activewindow")
@@ -18,24 +38,35 @@ active = hyprctl_json("activewindow")
 workspace = active["workspace"]["id"]
 
 windows = [
-    c for c in clients 
-    if c["workspace"]["id"] == workspace and not c["floating"]
+    client
+    for client in clients
+    if client["workspace"]["id"] == workspace
+    and not client["floating"]
 ]
 
-windows.sort(key=lambda w: w["at"][0])      # At the x position
+windows.sort(key=lambda window: window["at"][0])
 
-index = next(i for i, w in enumerate(windows) if w["address"] == active["address"]) 
+index = next(
+    i
+    for i, window in enumerate(windows)
+    if window["address"] == active["address"]
+)
+
 
 if direction == "l":
     if index == 0:
-        dispatch("movetoworkspace", "-1")
-
+        move_to_workspace("-1")
     else:
-        dispatch("movewindow", "l")
+        move_window("left")
 
-if direction == "r":
+elif direction == "r":
     if index == len(windows) - 1:
-        dispatch("movetoworkspace", "+1")
-
+        move_to_workspace("+1")
     else:
-        dispatch("movewindow", "r")
+        move_window("right")
+
+elif direction == "u":
+    move_window("up")
+
+elif direction == "d":
+    move_window("down")
