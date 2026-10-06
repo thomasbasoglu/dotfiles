@@ -47,15 +47,22 @@ windows = [
 windows.sort(key=lambda window: window["at"][0])
 
 index = next(
-    i
-    for i, window in enumerate(windows)
-    if window["address"] == active["address"]
+    (
+        i
+        for i, window in enumerate(windows)
+        if window["address"] == active["address"]
+    ),
+    None,
 )
+
+if index is None:
+    sys.exit(0)
 
 
 if direction == "l":
     if index == 0:
-        move_to_workspace("-1")
+            if workspace > 1:
+                move_to_workspace("-1")
     else:
         move_window("left")
 

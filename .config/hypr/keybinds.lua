@@ -19,6 +19,11 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
+-- Lock, sleep and shutdown
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"))
+hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd("systemctl poweroff"))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -26,15 +31,10 @@ hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Script for switching workspace of apps
-
-hl.bind(mainMod .. " + SHIFT + Left", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/move_or_workspace.py l"))
-
-hl.bind(mainMod .. " + SHIFT + Right", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/move_or_workspace.py r"))
-
-hl.bind(mainMod .. " + SHIFT + Up", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/move_or_workspace.py u"))
-
-hl.bind(mainMod .. " + SHIFT + Down", hl.dsp.exec_cmd("python3 ~/.config/hypr/scripts/move_or_workspace.py d"))
-
+hl.bind(mainMod .. " + SHIFT + Left", hl.dsp.exec_cmd("sleep 0.05; python3 ~/.config/hypr/scripts/move_or_workspace.py l"))
+hl.bind(mainMod .. " + SHIFT + Right", hl.dsp.exec_cmd("sleep 0.05; python3 ~/.config/hypr/scripts/move_or_workspace.py r"))
+hl.bind(mainMod .. " + SHIFT + Up", hl.dsp.exec_cmd("sleep 0.05; python3 ~/.config/hypr/scripts/move_or_workspace.py u"))
+hl.bind(mainMod .. " + SHIFT + Down", hl.dsp.exec_cmd("sleep 0.05; python3 ~/.config/hypr/scripts/move_or_workspace.py d"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
