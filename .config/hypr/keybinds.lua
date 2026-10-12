@@ -5,6 +5,8 @@ local terminal = vars.terminal
 local menu = vars.menu 
 local fileManager = vars.fileManager
 local browser = vars.browser
+local editor = vars.editor
+local launcher = vars.launcher 
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
@@ -18,6 +20,9 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(editor))
+hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd(launcher))
+hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd(launcher))
 
 -- Lock, sleep and shutdown
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))

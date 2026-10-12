@@ -9,7 +9,7 @@
 -- Refer to the wiki for more information.
 -- https://wiki.hypr.land/Configuring/Start/
 
--- Please note not all available settings / options are set here.
+-- Please note not all available settings /00ff99ee options are set here.
 -- For a full list, see the wiki
 
 -- You can (and should!!) split this configuration into multiple files
@@ -34,10 +34,8 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 
--- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu = "fuzzel"
+local vars = require("variables")
+local quickshell = vars.quickshell
 
 
 -------------------
@@ -55,7 +53,9 @@ local menu = "fuzzel"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
-
+hl.on("hyprland.start", function ()
+    hl.exec_cmd(quickshell)
+end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
@@ -93,12 +93,12 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 10,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
+            active_border   = { colors = {"rgba(ffffffff)", "rgba(00ff99ee)"}, angle = 45 },
             inactive_border = "rgba(595959aa)",
         },
 
