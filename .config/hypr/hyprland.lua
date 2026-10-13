@@ -27,13 +27,12 @@ require("monitors")
 ---- MY PROGRAMS ----
 ---------------------
 
-local vars = require("variables")
-local quickshell = vars.quickshell
-
 
 -------------------
 ---- AUTOSTART ----
 -------------------
+
+require("autostart")
 
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 
@@ -46,9 +45,7 @@ local quickshell = vars.quickshell
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
-hl.on("hyprland.start", function ()
-    hl.exec_cmd(quickshell)
-end)
+
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
