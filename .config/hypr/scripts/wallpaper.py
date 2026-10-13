@@ -62,6 +62,13 @@ def main():
         selected = random.choice(choices or wallpapers)
 
         set_wallpaper(selected)
+    
+        subprocess.run([
+            "python3",
+            str(Path.home() / ".config/hypr/scripts/browser-theme.py"),
+            str(selected),
+        ], check=False)
+
         last_wallpaper = selected
 
         time.sleep(INTERVAL)
