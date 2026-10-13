@@ -13,7 +13,7 @@ Rectangle{
     implicitWidth: systemStatus.implicitWidth + pillPadding * 2
     implicitHeight: systemStatus.implicitHeight + pillPadding * 2
 
-    radius: height * 0.27
+    radius: height * 5
     color: "#CC151A22"
     border.color: "#35404F"
     border.width: 1
@@ -22,33 +22,11 @@ Rectangle{
         id: systemStatus
         anchors.centerIn: parent
         spacing: statusPill.pillPadding * 0.65
-
-        // Speaker indicator
-        PwObjectTracker{
-            objects: [Pipewire.defaultAudioSink]
+        // Speakers and sound settings
+        VolumeControl {
+            implicitWidth: 28
+            implicitHeight: 28
         }
-
-        // Speaker volume
-        Text {
-            property var sink: Pipewire.defaultAudioSink
-
-            text: {
-                if (!sink || !sink.ready || !sink.audio)
-                    return "VOL --"
-
-                if (sink.audio.muted)
-                    return "VOL MUTED"
-
-                return "VOL  " + Math.round(sink.audio.volume * 100) + "%"
-            }
-
-            color: sink && sink.audio && sink.audio.muted
-                ? "#F07178" : "#F0F3F7"
-            font.family: Fonts.main
-            font.pixelSize: 11
-            anchors.verticalCenter: parent.verticalCenter
-        }
-
         // wifi
         Text {
             text: {
