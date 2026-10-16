@@ -8,7 +8,7 @@ import ".."
 Rectangle{
     id: statusPill
 
-    property real pillPadding: Fonts.iconSize * 0.6
+    property real pillPadding: Theme.systemStatusIconSize * 0.6
 
     implicitWidth: systemStatus.implicitWidth + pillPadding * 2
     implicitHeight: systemStatus.implicitHeight + pillPadding * 2
@@ -17,11 +17,17 @@ Rectangle{
     color: "#CC151A22"
     border.color: "#35404F"
     border.width: 1
+    
 
     Row {
         id: systemStatus
         anchors.centerIn: parent
         spacing: statusPill.pillPadding * 0.65
+
+        ProfileControl{
+           anchors.verticalCenter: parent.verticalCenter 
+        }
+
         // Speakers and sound settings
         VolumeControl {
             implicitWidth: 28
@@ -44,7 +50,7 @@ Rectangle{
             }
 
             color: "#FFFFFF"
-            font.family: Fonts.main
+            font.family: Theme.main
             font.pixelSize: 16
         }
 
@@ -74,7 +80,7 @@ Rectangle{
             }
 
                 color: "#FFFFFF"
-                font.family: Fonts.main
+                font.family: Theme.main
                 font.pixelSize: 16
         }
 
@@ -128,7 +134,7 @@ Rectangle{
                     ? Math.round(batteryMeter.battery.percentage * 100) + "%"
                     : "--%"
                 color: "#F0F3F7"
-                font.family: Fonts.main
+                font.family: Theme.main
                 font.pixelSize: 11
                 anchors.verticalCenter: parent.verticalCenter
             }

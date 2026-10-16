@@ -24,7 +24,7 @@ Rectangle {
             id: clock
 
             text: Qt.formatTime(new Date(), "HH:mm")
-            font.family: Fonts.clock
+            font.family: Theme.clock
             font.pixelSize: 16
             font.weight: Font.Medium
             color: "#F0F3F7"
@@ -52,7 +52,7 @@ Rectangle {
         id: clockDate
 
         text: Qt.formatDate(new Date(), "dd MMM").toUpperCase()
-        font.family: Fonts.main
+        font.family: Theme.main
         font.pixelSize: 11
         color: "#A1ADBD"
 

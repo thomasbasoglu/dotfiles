@@ -21,13 +21,23 @@ PanelWindow {
 
     // Workspace indicator
     Workspaces {
+        id: workspaces
+        
         anchors{
             left: parent.left
             leftMargin: 12
             verticalCenter: parent.verticalCenter
         }
     }
-
+    
+    // System Metrics
+    SystemMetrics {
+        anchors {
+            left: workspaces.right
+            leftMargin: 8
+            verticalCenter: parent.verticalCenter
+        }
+    }
 
     // clock
     Clock {
