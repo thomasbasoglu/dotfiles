@@ -22,26 +22,33 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 8
 
-        Repeater{
-            model: Hyprland.workspaces
+        Repeater {
+            model: Math.max(2, Hyprland.workspaces.values.length)
 
-            Rectangle{
+            Rectangle {
+                required property int index
+
                 width: 6
                 height: 6
                 radius: width / 2
 
-                color: modelData.id == Hyprland.focusedWorkspace?.id
+                property var workspace: Hyprland.workspaces.values[index]
+
+                color: workspace && workspace.id === Hyprland.focusedWorkspace?.id
                     ? "#FFFFFFFF"
                     : "#AAFFFFFF"
 
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
+                    enabled: parent.workspace !== undefined
 
                     onClicked: {
-                        workspaceSwitcher.command = ["hyprctl", "dispatch",
-                        "hl.dsp.focus({ workspace = \"" + String(modelData.id) + "\"})"]
-
+                        workspaceSwitcher.command = [
+                            "hyprctl",
+                            "dispatch",
+                            "hl.dsp.focus({ workspace = \"" + String(parent.parent.workspace.id) + "\"})"
+                        ]
                         workspaceSwitcher.running = true
                     }
                 }
