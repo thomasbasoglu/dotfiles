@@ -302,7 +302,7 @@ def main():
     print(f"Accent: {palette['roles']['accent']}")
 
     # Regenerate Kitty and Zsh themes from the new palette.
-    theme_adapter = theme_adapter = Path(__file__).resolve().with_name("kitty-theme.py") 
+    theme_adapter = theme_adapter = Path(__file__).resolve().with_name("theme.py") 
     subprocess.run(
         [sys.executable, str(theme_adapter)],
         check=True,

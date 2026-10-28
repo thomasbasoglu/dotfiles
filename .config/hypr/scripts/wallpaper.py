@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import json
@@ -10,13 +9,9 @@ from pathlib import Path
 WALLPAPER_DIR = Path.home() / "Pictures" / "Wallpapers"
 INTERVAL = 600
 
-PALETTE_SCRIPT = (
-    Path.home()
-    / ".config"
-    / "hypr"
-    / "scripts"
-    / "generate-palette.py"
-)
+SCRIPT_DIR = Path.home() / ".config" / "hypr" / "scripts"
+PALETTE_SCRIPT = SCRIPT_DIR / "generate-palette.py"
+THEME_SCRIPT = SCRIPT_DIR / "theme.py"
 
 
 def get_wallpapers():
@@ -65,6 +60,7 @@ def set_wallpaper(path):
                 f"{result.stderr.strip()}"
             )
 
+
 def wait_for_wallpaper(path, timeout=5):
     deadline = time.monotonic() + timeout
     expected = str(path.resolve())
@@ -91,21 +87,40 @@ def wait_for_wallpaper(path, timeout=5):
     print(f"Timed out waiting for wallpaper refresh: {path}")
     return False
 
-def generate_palette():
-    if not PALETTE_SCRIPT.is_file():
-        print(f"Palette script not found: {PALETTE_SCRIPT}")
-        return
+
+def run_script(script, description):
+    if not script.is_file():
+        print(f"{description} script not found: {script}")
+        return False
 
     result = subprocess.run(
-        ["python3", str(PALETTE_SCRIPT)],
+        ["python3", str(script)],
         capture_output=True,
         text=True,
     )
 
-    if result.returncode == 0:
+    if result.stdout.strip():
         print(result.stdout.strip())
-    else:
-        print(f"Palette generation failed: {result.stderr.strip()}")
+
+    if result.returncode != 0:
+        print(
+            f"{description} failed: "
+            f"{result.stderr.strip() or 'unknown error'}"
+        )
+        return False
+
+    return True
+
+
+def generate_themes():
+    if not run_script(PALETTE_SCRIPT, "Palette generation"):
+        return False
+
+    if not run_script(THEME_SCRIPT, "Theme generation"):
+        return False
+
+    return True
+
 
 def main():
     time.sleep(1)
@@ -126,15 +141,18 @@ def main():
             ]
 
             selected = random.choice(choices or wallpapers)
-
             set_wallpaper(selected)
 
             if wait_for_wallpaper(selected):
-                generate_palette()
-                last_wallpaper = selected 
-                print(f"Wallpaper changed to: {selected}")
+                if generate_themes():
+                    last_wallpaper = selected
+                    print(f"Wallpaper changed to: {selected}")
 
-        except (subprocess.SubprocessError, json.JSONDecodeError, OSError) as error:
+        except (
+            subprocess.SubprocessError,
+            json.JSONDecodeError,
+            OSError,
+        ) as error:
             print(f"Wallpaper rotation error: {error}")
 
         time.sleep(INTERVAL)
