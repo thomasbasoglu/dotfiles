@@ -14,10 +14,8 @@ bindkey '^[[1;5C' forward-word
 bindkey '^[[1;5D' backward-word
 
 # Exclude / from word boundries
-export WORDCHARS=${WORDCHARS//\//}
+WORDCHARS=''
 
-# The following lines were added by compinstall
-zstyle :compinstall filename '/home/asus-arch/.zshrc'
 
 # This is the double escape sudo
 sudo-command-line() {
