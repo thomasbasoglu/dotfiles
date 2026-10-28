@@ -139,5 +139,9 @@ Rectangle{
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
+        // Power Menu
+        PowerMenu {
+            anchors.verticalCenter: parent.verticalCenter
+        }
     }
 }
