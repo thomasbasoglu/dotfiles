@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import subprocess
@@ -18,6 +17,7 @@ BASE_FOREGROUND = (235, 239, 245)
 BASE_MUTED = (151, 160, 174)
 ERROR_COLOR = (255, 100, 110)
 CURRENT_WALLPAPER = Path.home() / ".config/hypr/current-wallpaper"
+
 
 def get_colors(wallpaper):
     image = Image.open(wallpaper).convert("RGB")
@@ -177,6 +177,7 @@ def build_palette(colors, wallpaper):
         },
     }
 
+
 def update_hyprlock(roles):
     config = Path.home() / ".config/hypr/hyprlock.conf"
 
@@ -204,9 +205,10 @@ def update_hyprlock(roles):
             "check_color": rgba("accent"),
             "fail_color": rgba("error"),
             "capslock_color": rgba("accent_alt"),
-            "placeholder_text_color": rgba("muted"), 
-        }, 
+            "placeholder_text_color": rgba("muted"),
+        },
     }
+
     lines = text.splitlines()
     output = []
     current_block = None
@@ -242,6 +244,7 @@ def update_hyprlock(roles):
     config.write_text("\n".join(output) + "\n", encoding="utf-8")
     print(f"Updated Hyprlock colors: {config}")
 
+
 def get_active_wallpaper():
     result = subprocess.run(
         ["hyprctl", "hyprpaper", "listactive"],
@@ -272,7 +275,7 @@ def main():
 
     if not wallpaper.is_file():
         raise SystemExit(f"Wallpaper not found: {wallpaper}")
-    
+
     CURRENT_WALLPAPER = Path.home() / ".config/hypr/current-wallpaper"
     CURRENT_WALLPAPER.parent.mkdir(parents=True, exist_ok=True)
     CURRENT_WALLPAPER.unlink(missing_ok=True)
@@ -292,11 +295,18 @@ def main():
         json.dumps(palette, indent=2) + "\n",
         encoding="utf-8",
     )
-    
+
     update_hyprlock(palette["roles"])
     print(f"Generated palette: {output}")
     print(f"Dominant color: {palette['dominant']}")
     print(f"Accent: {palette['roles']['accent']}")
+
+    # Regenerate Kitty and Zsh themes from the new palette.
+    theme_adapter = theme_adapter = Path(__file__).resolve().with_name("kitty-theme.py") 
+    subprocess.run(
+        [sys.executable, str(theme_adapter)],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

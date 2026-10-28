@@ -41,6 +41,30 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
 # These are syntax highlighting and autosuggestion plug-ins
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # >>> Chromasync Zsh autosuggestions >>>
 [[ -r "$HOME/.config/hypr/palette/zsh-autosuggestions.zsh" ]] && source "$HOME/.config/hypr/palette/zsh-autosuggestions.zsh"
 # <<< Chromasync Zsh autosuggestions <<<
