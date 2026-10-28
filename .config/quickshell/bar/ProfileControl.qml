@@ -6,8 +6,8 @@ import ".."
 Item {
     id: root
     
-//    anchors.fill: parent
-    implicitWidth: profileLabel.implicitWidth + 8
+    //    anchors.fill: parent
+    implicitWidth: profileLabel.implicitWidth + 5
     implicitHeight: profileLabel.implicitHeight
     
     property string activeProfile: "Loading"

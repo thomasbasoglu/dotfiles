@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
   "source": {
-    "wallpaper": "/home/ricetest/Pictures/Wallpapers/riven1.jpg"
+    "wallpaper": "/home/ricetest/Pictures/Wallpapers/riven2.jpg"
   },
-  "wallpaper": "/home/ricetest/Pictures/Wallpapers/riven1.jpg",
+  "wallpaper": "/home/ricetest/Pictures/Wallpapers/riven2.jpg",
   "colors": [
-    "#272259",
-    "#5a54b6",
-    "#343686",
-    "#140f32",
-    "#1c1b4b",
-    "#583e9a",
-    "#887dd6",
-    "#3f2572"
+    "#000000",
+    "#9a1d49",
+    "#d697ae",
+    "#faddee",
+    "#571633",
+    "#c54f79",
+    "#86476b",
+    "#0e0914"
   ],
-  "dominant": "#272259",
+  "dominant": "#000000",
   "mode": "dark",
   "roles": {
-    "background": "#131520",
-    "surface": "#242530",
+    "background": "#0e1115",
+    "surface": "#1f2225",
     "foreground": "#ebeff5",
     "muted": "#97a0ae",
-    "accent": "#79669c",
-    "accent_alt": "#edf26d",
-    "border": "#221b3d",
+    "accent": "#ae4a6d",
+    "accent_alt": "#6df29b",
+    "border": "#3f1527",
     "error": "#ff646e"
   }
 }

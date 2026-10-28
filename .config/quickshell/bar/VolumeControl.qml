@@ -106,7 +106,7 @@ Item {
         anchors.centerIn: parent
         text: root.muted ? "󰝟" : "󰕾"
         font.family: "JetBrainsMono Nerd Font"
-        font.pixelSize: 19
+        font.pixelSize: 18
         color: root.muted ? "#F07178" : "#F0F3F7"
 
         HoverHandler {

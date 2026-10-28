@@ -26,15 +26,36 @@ Rectangle{
 
         ProfileControl{
            anchors.verticalCenter: parent.verticalCenter 
+       }
+
+        // Divider
+        Rectangle {
+            width: 1
+            height: 16
+            color: "#465363"
+            anchors.verticalCenter: parent.verticalCenter
         }
+
 
         // Speakers and sound settings
         VolumeControl {
             implicitWidth: 28
             implicitHeight: 28
+            anchors.verticalCenter: parent.verticalCenter
         }
+
+        // Divider
+        Rectangle {
+            width: 1
+            height: 16
+            color: "#465363"
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+
         // wifi
         Text {
+            anchors.verticalCenter: parent.verticalCenter
             text: {
                 if (!Networking.wifiEnabled)
                     return "󰤭"
@@ -64,6 +85,8 @@ Rectangle{
 
         //bluetooth
         Text {
+            anchors.verticalCenter: parent.verticalCenter
+            
             property var adapter: Bluetooth.defaultAdapter
 
             text: {

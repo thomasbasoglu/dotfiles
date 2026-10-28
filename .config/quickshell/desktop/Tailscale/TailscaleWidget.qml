@@ -89,7 +89,7 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         radius: 16
-        color: "#ee15171c"
+        color: "#bb15171c"
         border.width: 1
         border.color: "#303540"
     }

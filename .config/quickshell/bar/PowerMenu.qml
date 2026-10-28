@@ -40,46 +40,32 @@ Item {
     }
 
     Rectangle {
+        id: powerButton
+        
+        anchors.centerIn: parent 
         anchors.fill: parent
         radius: 8
-        color: powerMouse.containsMouse ? "#35404F" : "transparent"
-
-        Behavior on color {
-            ColorAnimation {
-                duration: 150
-                easing.type: Easing.OutCubic
-            }
-        }
+       
+        color: buttonMouse.containsMouse
+            ? "#33404d"
+            : "#222831"
 
         Text {
             anchors.centerIn: parent
             text: "⏻"
-            color: powerMouse.containsMouse ? "#7DE2D1" : "#FFFFFF"
-            font.family: Theme.main
-            font.pixelSize: 23
-            scale: powerMouse.containsMouse ? 1.12 : 1.0
-
-            Behavior on scale {
-                NumberAnimation {
-                    duration: 140
-                    easing.type: Easing.OutCubic
-                }
-            }
-
-            Behavior on color {
-                ColorAnimation { duration: 150 }
-            }
+            color: "#e2e8f0"
+            font.pixelSize: 16
         }
 
         MouseArea {
-            id: powerMouse
+            id: buttonMouse
+
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
 
             onClicked: {
                 powerMenu.visible = !powerMenu.visible
-                confirmation.visible = false
                 root.confirmAction = false
             }
         }
@@ -89,12 +75,17 @@ Item {
         id: powerMenu
 
         anchor.window: root.QsWindow.window
+
         anchor.rect: {
-            const pos = root.mapToItem(
-                root.QsWindow.window.contentItem, 0, 0
-            )
+            const win = root.QsWindow.window
+
+            if (!win || !win.contentItem)
+                return Qt.rect(0, 0, 0, 0)
+
+            const pos = root.mapToItem(win.contentItem, 0, 0)
+
             return Qt.rect(
-                pos.x + root.width - root.menuWidth + 303030 ,
+                pos.x + root.width - root.menuWidth,
                 pos.y + root.height + root.menuGap - 4,
                 root.width,
                 root.height
@@ -103,27 +94,29 @@ Item {
 
         implicitWidth: root.menuWidth
         implicitHeight: menuColumn.implicitHeight + 16
+
         visible: false
         color: "transparent"
 
         Rectangle {
             anchors.fill: parent
             radius: 12
-            color: "#E6151A22"
-            border.color: "#35404F"
+            color: "#e6111820"
             border.width: 1
+            border.color: "#554b6275"
 
             Column {
                 id: menuColumn
+
                 anchors.fill: parent
                 anchors.margins: 8
-                spacing: 3
+                spacing: 4
 
                 Repeater {
                     model: [
                         { label: "Lock", icon: "󰌾" },
-                        { label: "Sleep", icon: "󰒲" },
-                        { label: "Hibernate", icon: "󰤄" },
+                        { label: "Sleep", icon: "󰤄" },
+                        { label: "Hibernate", icon: "󰒲" },
                         { label: "Restart", icon: "󰜉" },
                         { label: "Shut down", icon: "󰐥" }
                     ]
@@ -132,40 +125,38 @@ Item {
                         required property var modelData
 
                         width: menuColumn.width
-                        height: 34
+                        height: 30
                         radius: 7
-                        color: actionMouse.containsMouse
-                            ? "#35404F" : "transparent"
-
-                        Behavior on color {
-                            ColorAnimation { duration: 120 }
-                        }
+                        color: itemMouse.containsMouse
+                            ? "#354453"
+                            : "transparent"
 
                         Row {
                             anchors.fill: parent
-                            anchors.leftMargin: 10
-                            anchors.rightMargin: 10
+                            anchors.leftMargin: 8
                             spacing: 10
 
                             Text {
-                                anchors.verticalCenter: parent.verticalCenter
+                                width: 20
+                                height: parent.height
                                 text: modelData.icon
-                                color: "#7DE2D1"
-                                font.family: Theme.main
+                                color: "#8bd5ff"
                                 font.pixelSize: 16
+                                verticalAlignment: Text.AlignVCenter
                             }
 
                             Text {
-                                anchors.verticalCenter: parent.verticalCenter
+                                height: parent.height
                                 text: modelData.label
-                                color: "#F0F3F7"
-                                font.family: Theme.main
+                                color: "#e2e8f0"
                                 font.pixelSize: 12
+                                verticalAlignment: Text.AlignVCenter
                             }
                         }
 
                         MouseArea {
-                            id: actionMouse
+                            id: itemMouse
+
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
@@ -182,10 +173,15 @@ Item {
         id: confirmation
 
         anchor.window: root.QsWindow.window
+
         anchor.rect: {
-            const pos = root.mapToItem(
-                root.QsWindow.window.contentItem, 0, 0
-            )
+            const win = root.QsWindow.window
+
+            if (!win || !win.contentItem)
+                return Qt.rect(0, 0, 0, 0)
+
+            const pos = root.mapToItem(win.contentItem, 0, 0)
+
             return Qt.rect(
                 pos.x + root.width - 220,
                 pos.y + root.height + root.menuGap,
@@ -196,15 +192,16 @@ Item {
 
         implicitWidth: 220
         implicitHeight: 112
+
         visible: root.confirmAction
         color: "transparent"
 
         Rectangle {
             anchors.fill: parent
             radius: 12
-            color: "#E6151A22"
-            border.color: "#35404F"
+            color: "#e6111820"
             border.width: 1
+            border.color: "#554b6275"
 
             Column {
                 anchors.fill: parent
@@ -212,10 +209,12 @@ Item {
                 spacing: 10
 
                 Text {
+                    width: parent.width
                     text: "Confirm " + root.pendingAction.toLowerCase() + "?"
-                    color: "#F0F3F7"
-                    font.family: Theme.main
+                    color: "#e2e8f0"
                     font.pixelSize: 12
+                    font.bold: true
+                    horizontalAlignment: Text.AlignHCenter
                 }
 
                 Row {
@@ -225,20 +224,21 @@ Item {
                     Rectangle {
                         width: (parent.width - 8) / 2
                         height: 30
-                        radius: 6
+                        radius: 7
                         color: cancelMouse.containsMouse
-                            ? "#35404F" : "#222A35"
+                            ? "#354453"
+                            : "#222831"
 
                         Text {
                             anchors.centerIn: parent
                             text: "Cancel"
-                            color: "#F0F3F7"
-                            font.family: Theme.main
-                            font.pixelSize: 11
+                            color: "#e2e8f0"
+                            font.pixelSize: 12
                         }
 
                         MouseArea {
                             id: cancelMouse
+
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
@@ -253,26 +253,28 @@ Item {
                     Rectangle {
                         width: (parent.width - 8) / 2
                         height: 30
-                        radius: 6
+                        radius: 7
                         color: confirmMouse.containsMouse
-                            ? "#C94F5B" : "#A83B48"
+                            ? "#c34f61"
+                            : "#963b4b"
 
                         Text {
                             anchors.centerIn: parent
                             text: "Confirm"
-                            color: "#FFFFFF"
-                            font.family: Theme.main
-                            font.pixelSize: 11
+                            color: "#ffffff"
+                            font.pixelSize: 12
                         }
 
                         MouseArea {
                             id: confirmMouse
+
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
 
                             onClicked: {
                                 const action = root.pendingAction
+
                                 root.confirmAction = false
                                 root.pendingAction = ""
 
