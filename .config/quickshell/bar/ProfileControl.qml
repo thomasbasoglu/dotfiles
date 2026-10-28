@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import ".."
 
@@ -35,7 +36,8 @@ Item {
 
         command: [
             "/usr/bin/python3",
-            "/home/ricetest/.config/hypr/scripts/toggle_profile.py"
+            "-c",
+            "import os; os.execv('/usr/bin/python3', ['python3', os.path.expanduser('~/.config/hypr/scripts/toggle_profile.py')])"
         ]
     }
 

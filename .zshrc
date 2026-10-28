@@ -4,7 +4,6 @@ HISTSIZE=1000
 SAVEHIST=1000
 
 # Adding binaries to path
-export PATH="$HOME/.local/bin/exercism:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # Key bindings to skip words
