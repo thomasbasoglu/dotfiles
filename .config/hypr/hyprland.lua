@@ -25,10 +25,11 @@ require("autostart")
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
+hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("XCURSOR_SIZE", "24")
+
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Classic")
 hl.env("HYPRCURSOR_SIZE", "24")
-
-
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
@@ -61,12 +62,12 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(ffffffff)", "rgba(00ff99ee)"}, angle = 45 },
+            active_border   = { colors = {"rgba(ffffffff)"}, angle = 45 },
             inactive_border = "rgba(595959aa)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
+        resize_on_border = true,
 
         -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
         allow_tearing = false,
@@ -75,7 +76,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 5,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
