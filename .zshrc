@@ -84,6 +84,67 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # >>> Chromasync Zsh autosuggestions >>>
 [[ -r "$HOME/.config/hypr/palette/zsh-autosuggestions.zsh" ]] && source "$HOME/.config/hypr/palette/zsh-autosuggestions.zsh"
 # <<< Chromasync Zsh autosuggestions <<<

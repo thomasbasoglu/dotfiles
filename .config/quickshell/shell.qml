@@ -2,6 +2,14 @@ import Quickshell
 import "bar"
 import "desktop"
 ShellRoot {
-    Bar {}
-    Desktop{}
+    Variants {
+        model: Quickshell.screens
+
+        Bar {
+            required property var modelData
+            screen: modelData
+        }
+    }
+
+    Desktop {}
 }

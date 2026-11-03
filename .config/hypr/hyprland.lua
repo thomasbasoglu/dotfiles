@@ -148,6 +148,32 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     rounding    = 0,
 -- })
 
+-- Workspace assignment 
+local function assign_workspace_1()
+    local target = "eDP-1"
+
+    for _, monitor in ipairs(hl.get_monitors()) do
+        if monitor.name == "HDMI-A-1" then
+            target = monitor.name
+            break
+        end
+    end
+
+    hl.workspace_rule({
+        workspace = "1",
+        monitor = target,
+        default = true,
+        persistent = true,
+    })
+end
+
+-- Initial assignment
+assign_workspace_1()
+
+-- Update when monitors connect or disconnect
+hl.on("monitor.added", assign_workspace_1)
+hl.on("monitor.removed", assign_workspace_1)
+
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
     dwindle = {

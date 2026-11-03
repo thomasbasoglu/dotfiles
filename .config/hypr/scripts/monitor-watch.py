@@ -6,7 +6,11 @@ import time
 
 CHECK_INTERVAL = 2
 
-def get_monitor_state():
+LAPTOP = "eDP-1"
+EXTERNAL = "HDMI-A-1"
+
+
+def get_monitors():
     try:
         result = subprocess.run(
             ["hyprctl", "monitors", "-j"],
@@ -19,54 +23,49 @@ def get_monitor_state():
         return None
 
 
-def apply_layout(monitors):
-    x = 0
+def run_lua(code):
+    return subprocess.run(
+        ["hyprctl", "eval", code],
+        capture_output=True,
+        text=True,
+    )
 
-    for monitor in monitors:
-        name = monitor["name"]
-        width = monitor["width"]
-        height = monitor["height"]
-        refresh = monitor["refreshRate"]
-        scale = monitor.get("scale", 1)
 
-        mode = f"{width}x{height}@{refresh:.3f}"
-        position = f"{x}x0"
+def assign_workspace_1(monitor):
+    code = (
+        'hl.workspace_rule({ '
+        'workspace = "1", '
+        f'monitor = "{monitor}" '
+        '})'
+    )
 
-        command = (
-            f"monitor {name},{mode},{position},{scale}"
-        )
+    result = run_lua(code)
 
-        result = subprocess.run(
-            ["hyprctl", "keyword", command],
-            capture_output=True,
-            text=True,
-        )
-
-        if result.returncode != 0:
-            print(f"Failed to configure {name}: {result.stderr.strip()}")
-            continue
-
-        print(f"{name}: {mode}, position={position}, scale={scale}")
-
-        x += int(width / scale)
+    if result.returncode == 0:
+        print(f"Workspace 1 assigned to {monitor}")
+    else:
+        print(f"Failed to assign workspace 1: {result.stderr}")
 
 
 def main():
     last_state = None
 
     while True:
-        monitors = get_monitor_state()
+        monitors = get_monitors()
 
         if monitors is not None:
-            state = tuple(
-                sorted(monitor["name"] for monitor in monitors)
-            )
+            connected = {monitor["name"] for monitor in monitors}
 
-            if state != last_state:
-                apply_layout(monitors)
-                last_state = state
+            if connected != last_state:
+                if EXTERNAL in connected:
+                    assign_workspace_1(EXTERNAL)
+                elif LAPTOP in connected:
+                    assign_workspace_1(LAPTOP)
+
+                last_state = connected
 
         time.sleep(CHECK_INTERVAL)
+
 
 if __name__ == "__main__":
     main()
