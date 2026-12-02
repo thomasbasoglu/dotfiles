@@ -1,3 +1,16 @@
 # Generated browser theme palette for testing
 .config/hypr/palette/palette.json
 .config/hypr/palette/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated wallpaper state
+.config/hypr/current-wallpaper
+
+# Syncthing metadata
+.stfolder/
+.stignore
+.stversions/

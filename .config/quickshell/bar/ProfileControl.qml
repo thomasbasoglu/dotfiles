@@ -42,7 +42,7 @@ Item {
     }
 
     Timer {
-        interval: 1
+        interval: 5000
         repeat: true
         running: true
 
