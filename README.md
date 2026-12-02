@@ -1,1 +1,26 @@
-# dotfiles
+# Dotfiles
+
+My personal Arch Linux and Hyprland configuration.
+
+An ongoing side project where I experiment with Linux desktop customization, automation and scripting.
+
+## Features
+
+- Custom Quickshell widgets and status bar
+- Dynamic wallpaper-based colour palettes
+- Tailscale integration
+- ASUS performance profile controls
+- Custom Python and Lua scripts
+- Kitty, Zsh, Neovim and Fastfetch configurations
+
+## Clone
+
+```bash
+git clone --recurse-submodules https://github.com/thomasbasoglu/dotfiles.git
+```
+
+## Note
+
+This is a personal configuration and a continuous work in progress. Some configurations may be specific to my hardware and workflow.
+
+Feel free to explore, experiment and contribute.
