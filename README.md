@@ -19,8 +19,9 @@ An ongoing side project where I experiment with Linux desktop customization, aut
 git clone --recurse-submodules https://github.com/thomasbasoglu/dotfiles.git
 ```
 
-## Note
+## Project Status
 
-This is a personal configuration and a continuous work in progress. Some configurations may be specific to my hardware and workflow.
+This is an ongoing personal side project focused on Linux desktop customization, automation and experimentation.
 
-Feel free to explore, experiment and contribute.
+The configuration is tailored to my hardware and workflow and may change frequently.
+
